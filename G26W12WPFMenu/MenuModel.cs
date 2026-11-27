@@ -1,24 +1,30 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using System.Windows.Media;
+﻿using System.Windows.Media;
 
 namespace G26W12WPFMenu;
 
-public partial class MenuViewModel(
-    MenuModel model
-) : ObservableObject
+public class MenuModel
 {
-    [ObservableProperty]
-    private Brush _backgroundBrush = Brushes.White;
+    public Brush BackgroundBrush { get; private set; } = Brushes.White;
 
-    [ObservableProperty]
-    private bool _isWhiteSelected = true;
+    public bool IsWhiteSelected { get; private set; } = true;
 
-    [RelayCommand]
-    private void SetColor(string color)
+    public void SelectColor(string color)
     {
-        model.SelectColor(color);
-        BackgroundBrush = model.BackgroundBrush;
-        IsWhiteSelected = model.IsWhiteSelected;
+        switch (color)
+        {
+            case "Red":
+                BackgroundBrush = Brushes.Red;
+                break;
+            case "Green":
+                BackgroundBrush = new SolidColorBrush(Color.FromRgb(0, 255, 0));
+                break;
+            case "Blue":
+                BackgroundBrush = new SolidColorBrush(Color.FromArgb(255, 0, 0, 255));
+                break;
+            default:
+                BackgroundBrush = Brushes.White;
+                break;
+        }
+        IsWhiteSelected = color == "White";
     }
 }

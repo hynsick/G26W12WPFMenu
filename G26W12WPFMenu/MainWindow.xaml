@@ -36,5 +36,4 @@
         </Menu>
         <Border Background="{Binding BackgroundBrush}"/>
     </DockPanel>
-    
 </Window>
