@@ -6,39 +6,68 @@
         xmlns:local="clr-namespace:G26W12WPFMenu"
         mc:Ignorable="d"
         Title="배경색 지정" Height="350" Width="525">
+
     <Window.CommandBindings>
-        <CommandBinding Command="Open" Executed="OnFileOpen"/>
+        <CommandBinding Command="Open"
+                        Executed="OnFileOpen"/>
     </Window.CommandBindings>
+
     <DockPanel>
         <Menu DockPanel.Dock="Top" IsMainMenu="True">
+
             <MenuItem Header="파일(_F)">
+
                 <MenuItem Header="새로 만들기(_N)">
                     <MenuItem Header="프로젝트(_P)"/>
                     <MenuItem Header="파일(_F)"/>
                 </MenuItem>
+
                 <MenuItem Header="열기(_O)..."
-                          Command="Open"/>
+                          Command="Open">
+
+                    <MenuItem.Icon>
+                        <Path Width="16"
+                              Height="16"
+                              Stretch="Uniform"
+                              Fill="#FFC107"
+                              Stroke="#B8860B"
+                              StrokeThickness="0.8"
+                              Data="M1,3 L6,3 L8,5 L14,5 L14,7
+                                    L3,7 L1,14 Z
+                                    M3,7 L15,7 L12,14 L1,14 Z"/>
+                    </MenuItem.Icon>
+
+                </MenuItem>
             </MenuItem>
+
             <MenuItem Header="배경색(_B)">
+
                 <MenuItem Header="빨간색(_R)"
-                      Command="{Binding SetColorCommand}"
-                      CommandParameter="Red"
-                      IsChecked="{Binding IsRedSelected, Mode=OneWay}"/>
+                          Command="{Binding SetColorCommand}"
+                          CommandParameter="Red"
+                          IsChecked="{Binding IsRedSelected, Mode=OneWay}"/>
+
                 <MenuItem Header="녹색(_G)"
-                      Command="{Binding SetColorCommand}"
-                      CommandParameter="Green"
-                      IsChecked="{Binding IsGreenSelected, Mode=OneWay}"/>
+                          Command="{Binding SetColorCommand}"
+                          CommandParameter="Green"
+                          IsChecked="{Binding IsGreenSelected, Mode=OneWay}"/>
+
                 <MenuItem Header="파란색(_B)"
-                      Command="{Binding SetColorCommand}"
-                      CommandParameter="Blue"
-                      IsChecked="{Binding IsBlueSelected, Mode=OneWay}"/>
+                          Command="{Binding SetColorCommand}"
+                          CommandParameter="Blue"
+                          IsChecked="{Binding IsBlueSelected, Mode=OneWay}"/>
+
                 <Separator/>
+
                 <MenuItem Header="흰색(_W)"
-                      Command="{Binding SetColorCommand}"
-                      CommandParameter="White"
-                      IsChecked="{Binding IsWhiteSelected, Mode=OneWay}"/>
+                          Command="{Binding SetColorCommand}"
+                          CommandParameter="White"
+                          IsChecked="{Binding IsWhiteSelected, Mode=OneWay}"/>
+
             </MenuItem>
         </Menu>
+
         <Border Background="{Binding BackgroundBrush}"/>
+
     </DockPanel>
 </Window>
